@@ -1,0 +1,9 @@
+const COOKIE="delicatta_admin";
+function b64url(bytes){let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
+function unb64url(value){const normalized=value.replace(/-/g,"+").replace(/_/g,"/");const binary=atob(normalized+"=".repeat((4-normalized.length%4)%4));return Uint8Array.from(binary,c=>c.charCodeAt(0));}
+async function hmac(value,secret){const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(value)));}
+export async function createSession(secret){const payload=b64url(new TextEncoder().encode(JSON.stringify({exp:Date.now()+8*60*60*1000})));return payload+"."+b64url(await hmac(payload,secret));}
+export async function hasSession(request,secret){const cookie=request.headers.get("Cookie")||"";const found=cookie.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!found)return false;const parts=decodeURIComponent(found.slice(COOKIE.length+1)).split(".");if(parts.length!==2)return false;try{const expected=await hmac(parts[0],secret),actual=unb64url(parts[1]);if(expected.length!==actual.length)return false;let diff=0;for(let i=0;i<expected.length;i++)diff|=expected[i]^actual[i];if(diff!==0)return false;return Number(JSON.parse(new TextDecoder().decode(unb64url(parts[0]))).exp)>Date.now();}catch{return false;}}
+export function sessionCookie(token){return COOKIE+"="+encodeURIComponent(token)+"; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=28800";}
+export function clearCookie(){return COOKIE+"=; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=0";}
+export function sameOrigin(request){const origin=request.headers.get("Origin");return !origin||origin===new URL(request.url).origin;}
