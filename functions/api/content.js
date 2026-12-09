@@ -1,1 +1,0 @@
-export async function onRequestGet({env}){if(!env.DB)return Response.json({texts:{},images:{}});const row=await env.DB.prepare("SELECT data FROM site_content WHERE id = ?").bind("main").first();if(!row)return Response.json({texts:{},images:{}});try{return Response.json(JSON.parse(row.data));}catch{return Response.json({texts:{},images:{}});}}
