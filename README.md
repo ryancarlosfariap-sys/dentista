@@ -1,19 +1,18 @@
-# Delicatta — demonstração conceitual
+# Première Clínica Odontológica — demonstração
 
-Site estático com editor de textos e fotos por painel administrativo.
+Projeto de demonstração visual de um site institucional, independente e não oficial.
 
-## Configuração necessária no Cloudflare Pages
+## Publicação
 
-1. Projeto conectado ao GitHub, branch `main`, build command vazio e output directory `.`.
-2. D1 database chamado `dentista-content`, vinculado ao Pages Functions com binding `DB`.
-3. R2 bucket chamado `dentista-images`, vinculado com binding `IMAGES`.
-4. Em Pages > Settings > Variables and Secrets, adicione:
-   - `ADMIN_PASSWORD`: senha forte, exclusiva, não reutilizada e não compartilhada em conversas.
-   - `AUTH_SECRET`: valor aleatório longo, com pelo menos 32 bytes.
-5. Faça um novo deploy depois de configurar bindings e secrets.
+O projeto é um site estático. Para publicar, conecte este repositório ao Cloudflare Pages e configure:
 
-A API em `functions/api/[[path]].js` protege o painel com cookie HttpOnly assinado e armazena textos no D1 e fotos no R2. Nenhuma senha deve ser incluída no HTML, JavaScript público ou GitHub.
+- Build command: deixar em branco
+- Build output directory: `/` ou `.`, conforme a interface do Cloudflare
 
-A tabela D1 é criada automaticamente na primeira chamada. O SQL em `migrations/0001_site_content.sql` também pode ser aplicado manualmente.
+O conteúdo e as informações institucionais devem ser confirmados com a clínica antes de qualquer publicação oficial.
 
-Digitar `000` na busca abre somente a tela de login. O atalho não autentica ninguém.
+## Estrutura
+
+- `index.html`: página principal e estilos do site.
+
+Não há painel administrativo, API, banco de dados ou armazenamento de imagens neste projeto.
