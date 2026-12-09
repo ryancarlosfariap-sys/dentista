@@ -1,2 +1,0 @@
-import {clearCookie,sameOrigin} from "../../_lib/session.js";
-export async function onRequestPost({request}){if(!sameOrigin(request))return new Response("Origem inválida",{status:403});return new Response(null,{status:204,headers:{"Set-Cookie":clearCookie(),"Cache-Control":"no-store"}});}
