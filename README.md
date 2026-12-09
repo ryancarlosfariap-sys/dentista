@@ -1,18 +1,16 @@
-# Première Clínica Odontológica — demonstração
+# Modelo de site — apresentação institucional
 
-Projeto de demonstração visual de um site institucional, independente e não oficial.
+Este repositório contém um modelo visual genérico para apresentar a possíveis clientes.
+
+O conteúdo usa textos ilustrativos e campos editáveis diretamente no arquivo principal. Não representa uma empresa real e não deve ser publicado como site oficial sem a autorização e a confirmação dos dados pelo cliente.
 
 ## Publicação
 
-O projeto é um site estático. Para publicar, conecte este repositório ao Cloudflare Pages e configure:
+É um site estático. Para publicar no Cloudflare Pages, conecte este repositório e configure:
 
 - Build command: deixar em branco
 - Build output directory: `/` ou `.`, conforme a interface do Cloudflare
 
-O conteúdo e as informações institucionais devem ser confirmados com a clínica antes de qualquer publicação oficial.
-
 ## Estrutura
 
-- `index.html`: página principal e estilos do site.
-
-Não há painel administrativo, API, banco de dados ou armazenamento de imagens neste projeto.
+- `index.html`: página principal e estilos.
