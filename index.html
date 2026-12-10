@@ -3,230 +3,330 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ed">
-  <meta name="description" content="Modelo visual de apresentação institucional.">
-  <title>Apresentação institucional — estudo visual</title>
+  <meta name="theme-color" content="#f2f0eb">
+  <meta name="description" content="Modelo demonstrativo de site para clínica odontológica.">
+  <title>Odontologia — cuidado que transforma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f4f2ed;
-      --white: #fbfaf7;
-      --ink: #202522;
-      --muted: #777b73;
-      --line: #d9d8d0;
-      --accent: #9a684e;
-      --dark: #252c28;
+      --parchment: #f2f0eb;
+      --paper: #ffffff;
+      --ink: #292827;
+      --muted: #666666;
+      --line: #e3e3e2;
+      --wine: #421d24;
+      --violet: #714cb6;
+      --lilac: #d4c7ff;
+      --lagoon: #0c4243;
+      --sans: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
+      --content: 1200px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    body { margin: 0; background: var(--parchment); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1180px, calc(100% - 80px)); margin: 0 auto; }
-    .top-note { padding: 9px 20px; text-align: center; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
-    header { border-bottom: 1px solid var(--line); }
-    .navigation { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
-    .wordmark { font-family: var(--serif); font-size: 23px; letter-spacing: .02em; line-height: 1; }
-    .wordmark span { display: block; margin-top: 8px; color: var(--muted); font: 9px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
-    nav { display: flex; gap: 34px; color: #555b54; font-size: 12px; }
-    nav a:hover { color: var(--accent); }
-    .nav-link { border-bottom: 1px solid var(--ink); padding: 8px 0; font-size: 11px; letter-spacing: .04em; }
-    .hero { padding: 104px 0 112px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 76px; align-items: center; }
-    .kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { max-width: 670px; margin: 24px 0 25px; font: 400 clamp(48px, 6vw, 78px)/1.04 var(--serif); letter-spacing: -.045em; }
-    h1 em { color: var(--accent); font-weight: 400; }
-    .intro { max-width: 470px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
-    .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 22px; background: var(--dark); color: white; font-size: 11px; letter-spacing: .06em; transition: background .2s; }
-    .button:hover { background: var(--accent); }
-    .text-link { border-bottom: 1px solid #aaa99f; padding: 7px 0; font-size: 11px; color: #555b54; }
-    .image-placeholder { min-height: 500px; position: relative; display: flex; align-items: flex-end; padding: 28px; background: #dedbd2; overflow: hidden; }
-    .image-placeholder:before { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, #d6d1c6 0%, #e9e5dc 48%, #b9b8aa 100%); }
-    .image-placeholder:after { content: ""; position: absolute; width: 68%; height: 120%; right: -12%; top: -8%; border: 1px solid #ffffff80; transform: rotate(22deg); }
-    .image-label { position: relative; z-index: 1; color: #55594f; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-    .image-label strong { display: block; margin-bottom: 5px; color: #30372f; font: 24px var(--serif); letter-spacing: 0; text-transform: none; }
-    section { padding: 104px 0; }
-    .section-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
-    .section-top h2 { max-width: 620px; margin: 14px 0 0; font: 400 clamp(36px, 4.5vw, 55px)/1.08 var(--serif); letter-spacing: -.03em; }
-    .section-top p { max-width: 360px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.85; }
-    .about { background: var(--white); }
-    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 100px; align-items: center; }
-    .about-visual { min-height: 410px; background: #e5e1d8; position: relative; display: flex; align-items: flex-end; padding: 28px; }
-    .about-visual:before { content: ""; position: absolute; width: 62%; height: 72%; top: 12%; left: 19%; border: 1px solid #b7b2a7; }
-    .about-visual span { position: relative; z-index: 1; color: #67685f; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
-    .about-copy h2 { margin: 14px 0 24px; font: 400 clamp(36px, 4vw, 52px)/1.1 var(--serif); letter-spacing: -.03em; }
-    .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.95; }
-    .principles { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 34px; border-top: 1px solid var(--line); }
-    .principle { padding: 20px 16px 0 0; }
-    .principle b { display: block; margin-bottom: 6px; font: 19px var(--serif); font-weight: 400; }
-    .principle span { color: var(--muted); font-size: 11px; }
-    .offerings { background: #eae8e1; }
-    .offering-list { border-top: 1px solid #cfcec5; }
-    .offering { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid #cfcec5; }
-    .offering-number { color: var(--accent); font-size: 10px; letter-spacing: .12em; }
-    .offering h3 { margin: 0; font: 400 25px var(--serif); }
-    .offering p { max-width: 400px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .detail { padding: 28px 30px 32px 0; }
-    .detail + .detail { padding-left: 30px; border-left: 1px solid var(--line); }
-    .detail small { color: var(--accent); font-size: 9px; letter-spacing: .16em; }
-    .detail h3 { margin: 17px 0 10px; font: 400 24px var(--serif); }
-    .detail p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
-    .contact { background: var(--dark); color: #f6f4ee; }
-    .contact .kicker { color: #c49a7f; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-    .contact h2 { max-width: 560px; margin: 16px 0 0; font: 400 clamp(40px, 5vw, 62px)/1.08 var(--serif); letter-spacing: -.035em; }
-    .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: end; }
-    .contact-info div { border-top: 1px solid #59615a; padding-top: 15px; }
-    .contact-info small { display: block; margin-bottom: 9px; color: #c49a7f; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-    .contact-info p { margin: 0; color: #d0d2ca; font-size: 12px; line-height: 1.8; }
+    img { display: block; width: 100%; }
+    .container { width: min(var(--content), calc(100% - 64px)); margin: 0 auto; }
+    .announcement { min-height: 38px; display: flex; align-items: center; justify-content: center; padding: 8px 18px; background: var(--wine); color: #fff; text-align: center; font-size: 11px; letter-spacing: .04em; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(242,240,235,.88); border-bottom: 1px solid rgba(227,227,226,.8); backdrop-filter: blur(12px); }
+    .navigation { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; flex-direction: column; gap: 4px; min-width: 180px; }
+    .brand-name { font: 26px/1 var(--serif); letter-spacing: -.04em; }
+    .brand-caption { color: var(--muted); font-size: 9px; letter-spacing: .19em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #454442; font-size: 13px; }
+    .nav-links a, .footer-links a { transition: color .2s ease; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--violet); }
+    .nav-cta { display: inline-flex; min-height: 44px; align-items: center; padding: 0 18px; border: 1px solid var(--ink); border-radius: 9px; background: var(--lilac); font-size: 12px; font-weight: 500; transition: background .2s ease, transform .2s ease; }
+    .nav-cta:hover { transform: translateY(-1px); background: #c8b8ff; }
+    .hero { padding: 34px 0 78px; }
+    .hero-frame { position: relative; min-height: 620px; overflow: hidden; display: flex; align-items: center; border-radius: 18px; background: #cfc9bd url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=2200&q=88") center 46%/cover no-repeat; }
+    .hero-frame::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,27,25,.72) 0%, rgba(24,27,25,.42) 48%, rgba(24,27,25,.04) 100%); }
+    .hero-copy { position: relative; z-index: 1; width: min(650px, 65%); padding: 76px 7%; color: #fff; }
+    .eyebrow { display: block; color: var(--violet); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .hero .eyebrow { color: #e0d5ff; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 22px 0 22px; font-size: clamp(48px, 6.3vw, 76px); font-weight: 450; line-height: .99; letter-spacing: -.055em; }
+    h1 span { color: #e1d7ff; }
+    .hero-copy p { max-width: 460px; margin-bottom: 30px; color: rgba(255,255,255,.86); font-size: 16px; line-height: 1.75; }
+    .button-primary { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--wine); color: #fff; font-size: 13px; font-weight: 500; transition: transform .2s ease, background .2s ease; }
+    .button-primary:hover { transform: translateY(-2px); background: #5a2932; }
+    .button-light { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--ink); border-radius: 8px; background: var(--lilac); color: var(--ink); font-size: 12px; font-weight: 500; }
+    .hero-float { position: absolute; right: 5%; bottom: 8%; z-index: 2; width: min(280px, 30%); padding: 18px; border: 1px solid rgba(255,255,255,.38); border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(14px); }
+    .float-label { color: var(--violet); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-float strong { display: block; margin: 9px 0 5px; font: 23px/1.15 var(--serif); font-weight: 400; }
+    .hero-float p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .intro-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; padding: 34px 0 8px; }
+    .intro-item { display: flex; align-items: flex-start; gap: 14px; }
+    .intro-number { color: var(--violet); font-size: 10px; letter-spacing: .12em; padding-top: 3px; }
+    .intro-item strong { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 600; }
+    .intro-item span:last-child { color: var(--muted); font-size: 12px; }
+    section.content-section { padding: 88px 0; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
+    .section-heading h2 { max-width: 680px; margin: 12px 0 0; font-size: clamp(36px, 4.8vw, 54px); font-weight: 450; line-height: 1.04; letter-spacing: -.045em; }
+    .section-heading > p { max-width: 370px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .about-section { background: var(--paper); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 76px; align-items: center; }
+    .about-photo { position: relative; min-height: 490px; overflow: hidden; border-radius: 16px; background: #d8d2c8 url("https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat; }
+    .photo-note { position: absolute; left: 18px; bottom: 18px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.5); border-radius: 12px; background: rgba(255,255,255,.86); color: var(--ink); font-size: 11px; backdrop-filter: blur(10px); }
+    .about-copy h2 { max-width: 560px; margin: 14px 0 22px; font-size: clamp(38px, 4.3vw, 53px); font-weight: 450; line-height: 1.04; letter-spacing: -.045em; }
+    .about-copy p { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .values { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .value strong { display: block; margin-bottom: 4px; font: 20px var(--serif); font-weight: 400; }
+    .value span { color: var(--muted); font-size: 11px; }
+    .services-section { background: var(--parchment); }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .service-card { min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); transition: transform .25s ease, border-color .25s ease; }
+    .service-card:hover { transform: translateY(-4px); border-color: #c9b9ee; }
+    .service-index { color: var(--violet); font-size: 10px; letter-spacing: .16em; }
+    .service-card h3 { margin: 42px 0 10px; font-size: 25px; font-weight: 450; letter-spacing: -.03em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .service-link { align-self: flex-start; margin-top: 25px; color: var(--violet); font-size: 12px; }
+    .service-link span { display: inline-block; margin-left: 5px; transition: transform .2s ease; }
+    .service-card:hover .service-link span { transform: translateX(4px); }
+    .care-band { position: relative; overflow: hidden; background: var(--lagoon); color: #fff; }
+    .care-band::before, .care-band::after { content: ""; position: absolute; width: 360px; height: 480px; border: 1px solid rgba(212,199,255,.25); transform: rotate(28deg); }
+    .care-band::before { left: 7%; top: -190px; }
+    .care-band::after { left: 23%; bottom: -340px; border-color: rgba(255,255,255,.16); }
+    .care-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .care-art { min-height: 330px; display: flex; align-items: flex-end; padding: 24px; border-radius: 16px; background: linear-gradient(145deg,rgba(212,199,255,.22),rgba(255,255,255,.04)), url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat; }
+    .care-art span { padding: 10px 13px; border: 1px solid rgba(255,255,255,.45); border-radius: 9px; background: rgba(12,66,67,.58); color: #fff; font-size: 10px; letter-spacing: .1em; backdrop-filter: blur(8px); }
+    .care-copy .eyebrow { color: var(--lilac); }
+    .care-copy h2 { max-width: 570px; margin: 15px 0 20px; font-size: clamp(38px, 4.7vw, 58px); font-weight: 450; line-height: 1.02; letter-spacing: -.045em; }
+    .care-copy p { max-width: 480px; margin-bottom: 26px; color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.85; }
+    .care-copy .button-outline { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border: 1px solid rgba(255,255,255,.75); border-radius: 8px; color: #fff; font-size: 12px; transition: background .2s ease, color .2s ease; }
+    .care-copy .button-outline:hover { background: #fff; color: var(--lagoon); }
+    .reviews-section { background: var(--paper); }
+    .review-placeholder { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; }
+    .review-main { padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--parchment); }
+    .review-main blockquote { margin: 18px 0 24px; font: 28px/1.28 var(--serif); }
+    .review-main p, .review-side p { margin: 0; color: var(--muted); font-size: 12px; }
+    .review-side { display: grid; gap: 14px; }
+    .review-side article { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .review-side strong { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+    .contact-section { padding: 82px 0; background: var(--parchment); }
+    .contact-panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; padding: 48px; border-radius: 18px; background: var(--wine); color: #fff; }
+    .contact-panel .eyebrow { color: var(--lilac); }
+    .contact-panel h2 { max-width: 480px; margin: 14px 0 16px; font-size: clamp(38px, 4.8vw, 56px); font-weight: 450; line-height: 1.02; letter-spacing: -.045em; }
+    .contact-panel .contact-lead { max-width: 360px; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.8; }
+    .contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; align-content: center; }
+    .contact-detail { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); }
+    .contact-detail small { display: block; margin-bottom: 7px; color: var(--lilac); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .contact-detail p { margin: 0; color: rgba(255,255,255,.88); font-size: 12px; line-height: 1.7; }
     /* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/horrible-eel-23 | MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
-    .contact-social-card { width: fit-content; max-width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 34px; padding: 16px; background: #303a34; border: 1px solid #59615a; box-shadow: 0 10px 28px rgba(0,0,0,.12); }
-    .contact-social-link { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #202823; border: 1px solid #59615a; transition: background-color .3s, transform .3s, border-color .3s; }
+    .contact-social-card { width: fit-content; display: flex; align-items: center; gap: 12px; margin-top: 28px; padding: 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.09); backdrop-filter: blur(10px); }
+    .contact-social-link { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: rgba(255,255,255,.1); transition: background-color .3s, transform .3s, border-color .3s; }
     .contact-social-link:hover { border-color: transparent; }
     .contact-social-link:active { transform: scale(.9); }
-    .contact-social-link svg { width: 19px; height: 19px; fill: #fff; }
-    .contact-social-link:hover svg { animation: contact-social-slide-in .3s both; }
+    .contact-social-link svg { width: 18px; height: 18px; fill: #fff; }
+    .contact-social-link:hover svg { animation: dental-social-slide-in .3s both; }
     .contact-social-instagram:hover { background: #d62976; }
     .contact-social-whatsapp:hover { background: #128C7E; }
     .contact-social-maps:hover { background: #4285F4; }
-    @keyframes contact-social-slide-in { 0% { transform: translateY(-50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-    footer { padding: 24px 0; background: #1c221f; color: #aeb2a9; font-size: 10px; }
-    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
-    @media (max-width: 850px) {
-      .container { width: min(100% - 48px, 680px); }
-      .navigation { min-height: 76px; } nav { display: none; }
-      .hero { padding: 72px 0; } .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
-      .image-placeholder { min-height: 360px; }
-      section { padding: 76px 0; }
-      .section-top { display: block; } .section-top p { margin-top: 18px; }
-      .about-visual { min-height: 320px; }
-      .contact-info { gap: 22px; }
+    @keyframes dental-social-slide-in { 0% { transform: translateY(-50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+    footer { padding: 48px 0 24px; background: var(--wine); color: #fff; }
+    .footer-top { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 36px; }
+    .footer-brand { max-width: 340px; }
+    .footer-brand strong { display: block; margin-bottom: 10px; font: 27px var(--serif); font-weight: 400; }
+    .footer-brand p { color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.8; }
+    .footer-links { display: flex; gap: 28px; align-items: flex-start; color: rgba(255,255,255,.78); font-size: 12px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.58); font-size: 10px; }
+    @media (max-width: 900px) {
+      .container { width: min(100% - 44px, 720px); }
+      .nav-links { gap: 16px; }
+      .hero-frame { min-height: 570px; }
+      .hero-copy { width: 75%; }
+      .hero-float { right: 4%; width: 235px; }
+      .about-grid, .care-grid { gap: 42px; }
+      .contact-panel { gap: 38px; padding: 36px; }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 680px) {
       .container { width: calc(100% - 36px); }
-      .top-note { font-size: 8px; letter-spacing: .12em; }
-      .wordmark { font-size: 20px; }
-      .nav-link { font-size: 10px; }
-      .hero { padding: 58px 0 66px; }
-      h1 { font-size: clamp(43px, 13vw, 60px); }
-      .hero-actions { gap: 18px; flex-wrap: wrap; }
-      .image-placeholder { min-height: 290px; }
-      section { padding: 64px 0; }
-      .principles, .details-grid { grid-template-columns: 1fr; }
-      .principle { padding: 16px 0; border-bottom: 1px solid var(--line); }
-      .offering { grid-template-columns: 34px 1fr; gap: 12px; }
-      .offering p { grid-column: 2; }
-      .detail, .detail + .detail { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-      .detail:last-child { border-bottom: 0; }
-      .contact-info { grid-template-columns: 1fr; }
-      .footer-row { display: block; } .footer-row span { display: block; margin: 5px 0; }
+      .navigation { min-height: 68px; }
+      .brand { min-width: 0; }
+      .brand-name { font-size: 23px; }
+      .nav-links { display: none; }
+      .nav-cta { min-height: 40px; padding: 0 12px; font-size: 11px; }
+      .hero { padding: 18px 0 58px; }
+      .hero-frame { min-height: 650px; align-items: flex-start; background-position: 58% center; }
+      .hero-frame::before { background: linear-gradient(180deg,rgba(24,27,25,.76),rgba(24,27,25,.35) 70%,rgba(24,27,25,.12)); }
+      .hero-copy { width: 100%; padding: 58px 26px 190px; }
+      h1 { font-size: clamp(46px, 13vw, 64px); }
+      .hero-float { right: 18px; bottom: 18px; width: min(260px, calc(100% - 36px)); }
+      .intro-strip { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
+      section.content-section { padding: 66px 0; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-heading > p { margin-top: 16px; }
+      .about-grid, .care-grid, .review-placeholder, .contact-panel { grid-template-columns: 1fr; }
+      .about-photo { min-height: 360px; }
+      .values { gap: 8px; }
+      .value strong { font-size: 17px; }
+      .value span { font-size: 10px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 245px; }
+      .service-card h3 { margin-top: 28px; }
+      .care-art { min-height: 270px; }
+      .review-main blockquote { font-size: 23px; }
+      .contact-section { padding: 62px 0; }
+      .contact-panel { padding: 28px 22px; gap: 28px; }
+      .contact-details { gap: 18px; }
+      .contact-social-card { margin-top: 24px; }
+      .footer-top, .footer-bottom { display: block; }
+      .footer-links { flex-wrap: wrap; margin-top: 22px; }
+      .footer-bottom span { display: block; margin-top: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="top-note">Estudo visual · Modelo demonstrativo não oficial</div>
-  <header>
+  <div class="announcement">Um novo olhar para o cuidado com a sua saúde bucal</div>
+  <header class="site-header">
     <div class="container navigation">
-      <a class="wordmark" href="#inicio">NOME DA EMPRESA<span>Área de atuação</span></a>
-      <nav aria-label="Navegação principal">
-        <a href="#sobre">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#diferenciais">Diferenciais</a>
+      <a class="brand" href="#inicio" aria-label="Página inicial">
+        <span class="brand-name">Nome da clínica</span>
+        <span class="brand-caption">Odontologia e cuidado</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">A clínica</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#experiencia">Nosso cuidado</a>
         <a href="#contato">Contato</a>
       </nav>
-      <a class="nav-link" href="#contato">FALE CONOSCO ↗</a>
+      <a class="nav-cta" href="#contato">Agendar atendimento</a>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <div class="kicker">Uma apresentação à sua altura</div>
-          <h1>Seu trabalho merece uma <em>presença digital</em> marcante.</h1>
-          <p class="intro">Um espaço para apresentar sua empresa, destacar o que ela faz de melhor e aproximar sua marca de novos clientes.</p>
-          <div class="hero-actions">
-            <a class="button" href="#sobre">CONHEÇA A EMPRESA</a>
-            <a class="text-link" href="#servicos">Explore a apresentação</a>
+      <div class="container">
+        <div class="hero-frame">
+          <div class="hero-copy">
+            <span class="eyebrow">Odontologia com atenção aos detalhes</span>
+            <h1>Cuidar do sorriso é cuidar de <span>você.</span></h1>
+            <p>Um atendimento pensado para acolher, orientar e acompanhar cada pessoa em sua jornada de saúde bucal.</p>
+            <a class="button-primary" href="#contato">Conheça nosso atendimento <span aria-hidden="true">↗</span></a>
           </div>
+          <aside class="hero-float">
+            <span class="float-label">Uma experiência acolhedora</span>
+            <strong>Seu sorriso, no seu tempo.</strong>
+            <p>Informação clara, escuta atenta e cuidado em cada etapa.</p>
+          </aside>
         </div>
-        <div class="image-placeholder" role="img" aria-label="Espaço reservado para uma fotografia representativa da empresa">
-          <div class="image-label"><strong>Imagem em destaque</strong>Fotografia da empresa ou do ambiente</div>
+        <div class="intro-strip">
+          <div class="intro-item"><span class="intro-number">01 /</span><div><strong>Escuta e acolhimento</strong><span>Entender cada pessoa antes de cuidar.</span></div></div>
+          <div class="intro-item"><span class="intro-number">02 /</span><div><strong>Orientação transparente</strong><span>Explicar possibilidades com clareza.</span></div></div>
+          <div class="intro-item"><span class="intro-number">03 /</span><div><strong>Cuidado individual</strong><span>Respeitar necessidades e momentos.</span></div></div>
         </div>
       </div>
     </section>
 
-    <section class="about" id="sobre">
+    <section class="content-section about-section" id="sobre">
       <div class="container about-grid">
-        <div class="about-visual"><span>Imagem institucional · substituir</span></div>
+        <div class="about-photo" role="img" aria-label="Ambiente de atendimento odontológico">
+          <div class="photo-note">Um espaço pensado para receber você</div>
+        </div>
         <div class="about-copy">
-          <div class="kicker">Sobre a empresa</div>
-          <h2>Uma história que merece ser bem apresentada.</h2>
-          <p>Este espaço é dedicado à história da empresa, à sua forma de trabalhar e ao que a torna relevante para seus clientes. Uma apresentação objetiva, construída para transmitir confiança e profissionalismo.</p>
-          <p>O conteúdo definitivo pode destacar a trajetória, a equipe, a estrutura e os valores da empresa, sempre com informações validadas pelo próprio cliente.</p>
-          <div class="principles">
-            <div class="principle"><b>Experiência</b><span>História e trajetória.</span></div>
-            <div class="principle"><b>Propósito</b><span>O que orienta o trabalho.</span></div>
-            <div class="principle"><b>Confiança</b><span>Relação com os clientes.</span></div>
+          <span class="eyebrow">A clínica</span>
+          <h2>Mais do que tratar dentes, cuidar de pessoas.</h2>
+          <p>Acreditamos que uma boa experiência odontológica começa com atenção, respeito e diálogo. Por isso, cada etapa do atendimento deve ser explicada de forma simples, considerando as necessidades e expectativas de cada paciente.</p>
+          <p>Este espaço apresenta a filosofia, a equipe e a estrutura da clínica. As informações institucionais definitivas serão incluídas após a validação do cliente.</p>
+          <div class="values">
+            <div class="value"><strong>Acolhimento</strong><span>Escuta sem pressa.</span></div>
+            <div class="value"><strong>Clareza</strong><span>Orientação responsável.</span></div>
+            <div class="value"><strong>Respeito</strong><span>Cuidado individual.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="offerings" id="servicos">
+    <section class="content-section services-section" id="tratamentos">
       <div class="container">
-        <div class="section-top">
-          <div><div class="kicker">O que fazemos</div><h2>Serviços apresentados com clareza.</h2></div>
-          <p>Uma seção organizada para explicar as principais soluções oferecidas, com espaço para descrições curtas e imagens específicas.</p>
+        <div class="section-heading">
+          <div><span class="eyebrow">Tratamentos</span><h2>Cuidado completo para diferentes momentos do seu sorriso.</h2></div>
+          <p>Uma apresentação organizada das áreas de atendimento. Os procedimentos e especialidades serão ajustados conforme os serviços realmente oferecidos pela clínica.</p>
         </div>
-        <div class="offering-list">
-          <article class="offering"><span class="offering-number">01 /</span><h3>Serviço em destaque</h3><p>Breve descrição do serviço, explicando seu valor e como ele atende às necessidades do cliente.</p></article>
-          <article class="offering"><span class="offering-number">02 /</span><h3>Outra solução</h3><p>Apresentação de uma segunda área de atuação ou solução oferecida pela empresa.</p></article>
-          <article class="offering"><span class="offering-number">03 /</span><h3>Atendimento especializado</h3><p>Espaço para destacar um diferencial, processo ou serviço complementar.</p></article>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-index">01 — PREVENÇÃO</span>
+            <div><h3>Saúde bucal</h3><p>Cuidados preventivos e acompanhamento para manter a saúde do sorriso em dia.</p></div>
+            <a class="service-link" href="#contato">Saiba mais <span>↗</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-index">02 — ORTODONTIA</span>
+            <div><h3>Alinhamento do sorriso</h3><p>Possibilidades de tratamento ortodôntico planejadas de acordo com cada necessidade.</p></div>
+            <a class="service-link" href="#contato">Saiba mais <span>↗</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-index">03 — ESTÉTICA</span>
+            <div><h3>Estética do sorriso</h3><p>Alternativas para valorizar a harmonia do sorriso com planejamento e orientação profissional.</p></div>
+            <a class="service-link" href="#contato">Saiba mais <span>↗</span></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="diferenciais">
-      <div class="container">
-        <div class="section-top">
-          <div><div class="kicker">Por que escolher</div><h2>Os detalhes que fazem a diferença.</h2></div>
-          <p>Apresente aqui os pontos fortes reais da empresa, com uma linguagem direta e sem promessas genéricas.</p>
-        </div>
-        <div class="details-grid">
-          <article class="detail"><small>01 — COMPROMISSO</small><h3>Atendimento próximo</h3><p>Descreva como a empresa recebe, orienta e acompanha seus clientes.</p></article>
-          <article class="detail"><small>02 — QUALIDADE</small><h3>Experiência e cuidado</h3><p>Apresente os aspectos do trabalho que demonstram qualidade e atenção.</p></article>
-          <article class="detail"><small>03 — CONFIANÇA</small><h3>Transparência</h3><p>Explique como a empresa constrói relações claras e duradouras.</p></article>
+    <section class="content-section care-band" id="experiencia">
+      <div class="container care-grid">
+        <div class="care-art" role="img" aria-label="Ambiente moderno de clínica odontológica"><span>Ambiente e estrutura da clínica</span></div>
+        <div class="care-copy">
+          <span class="eyebrow">Uma experiência diferente</span>
+          <h2>Confiança também faz parte do tratamento.</h2>
+          <p>Da primeira conversa ao acompanhamento, cada contato é uma oportunidade de oferecer segurança, explicar escolhas e construir uma relação de confiança.</p>
+          <a class="button-outline" href="#contato">Conheça a clínica</a>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contato">
-      <div class="container contact-grid">
-        <div>
-          <div class="kicker">Entre em contato</div>
-          <h2>Vamos começar uma conversa?</h2>
+    <section class="content-section reviews-section" id="avaliacoes">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Experiências</span><h2>O cuidado contado por quem viveu.</h2></div>
+          <p>Área reservada para avaliações autênticas de pacientes, inseridas somente com autorização e conferência da clínica.</p>
         </div>
-        <div>
-          <div class="contact-info">
-            <div><small>Telefone / WhatsApp</small><p>Adicionar número de contato</p></div>
-            <div><small>Localização</small><p>Adicionar endereço e cidade</p></div>
-            <div><small>Redes sociais</small><p>Adicionar perfis oficiais</p></div>
-            <div><small>Horário de atendimento</small><p>Adicionar dias e horários</p></div>
+        <div class="review-placeholder">
+          <article class="review-main">
+            <span class="eyebrow">Avaliação em destaque</span>
+            <blockquote>“O espaço para compartilhar a experiência de um paciente começa aqui.”</blockquote>
+            <p>Substituir por uma avaliação real, autorizada e publicada conforme a política da clínica.</p>
+          </article>
+          <div class="review-side">
+            <article><strong>Relatos de pacientes</strong><p>Adicionar comentário real e validado pela clínica.</p></article>
+            <article><strong>Opiniões e confiança</strong><p>Adicionar uma segunda avaliação real, com autorização.</p></article>
           </div>
-          <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/horrible-eel-23 | MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) -->
-          <div class="contact-social-card" aria-label="Canais de contato">
-            <a class="contact-social-link contact-social-whatsapp" href="#" onclick="return false" aria-label="WhatsApp — configurar contato depois" title="WhatsApp">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.114-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
-            </a>
-            <a class="contact-social-link contact-social-instagram" href="#" onclick="return false" aria-label="Instagram — configurar perfil depois" title="Instagram">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047-.1-.166-.1-.276a2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
-            </a>
-            <a class="contact-social-link contact-social-maps" href="#" onclick="return false" aria-label="Maps — configurar localização depois" title="Maps">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <span class="eyebrow">Entre em contato</span>
+            <h2>Seu próximo passo começa com uma conversa.</h2>
+            <p class="contact-lead">Entre em contato para conhecer a clínica, tirar dúvidas e saber mais sobre as possibilidades de atendimento.</p>
+            <!-- From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/horrible-eel-23 | MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) -->
+            <div class="contact-social-card" aria-label="Canais de contato">
+              <a class="contact-social-link contact-social-whatsapp" href="#" onclick="return false" aria-label="WhatsApp — configurar contato depois" title="WhatsApp">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.114-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+              </a>
+              <a class="contact-social-link contact-social-instagram" href="#" onclick="return false" aria-label="Instagram — configurar perfil depois" title="Instagram">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047-.1-.166-.1-.276a2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
+              </a>
+              <a class="contact-social-link contact-social-maps" href="#" onclick="return false" aria-label="Maps — configurar localização depois" title="Maps">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="contact-details">
+            <div class="contact-detail"><small>WhatsApp</small><p>Adicionar número de atendimento</p></div>
+            <div class="contact-detail"><small>Instagram</small><p>Adicionar perfil oficial</p></div>
+            <div class="contact-detail"><small>Endereço</small><p>Adicionar endereço e cidade</p></div>
+            <div class="contact-detail"><small>Horários</small><p>Adicionar dias e horários de atendimento</p></div>
           </div>
         </div>
       </div>
@@ -234,9 +334,23 @@
   </main>
 
   <footer>
-    <div class="container footer-row">
-      <span>© <span id="year"></span> Nome da empresa. Todos os direitos reservados.</span>
-      <span>Estudo de apresentação · Conteúdo ilustrativo</span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Nome da clínica</strong>
+          <p>Odontologia com atenção, respeito e cuidado em cada etapa.</p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#sobre">A clínica</a>
+          <a href="#tratamentos">Tratamentos</a>
+          <a href="#avaliacoes">Experiências</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Nome da clínica. Todos os direitos reservados.</span>
+        <span>Modelo demonstrativo · Conteúdo ilustrativo sujeito à validação.</span>
+      </div>
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
