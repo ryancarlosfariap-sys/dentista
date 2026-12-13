@@ -85,6 +85,36 @@ footer{padding:35px 0;background:var(--wine-dark);color:#fff}.footer-row{display
 @media(max-width:680px){.links a{padding:13px 10px}}
 
 
+
+/* CTAs textuais: deixam explícita a área clicável, no mesmo padrão do botão da equipe. */
+.text-link{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:max-content;
+ max-width:100%;
+ min-height:45px;
+ margin-top:16px;
+ padding:0 18px;
+ border:1px solid var(--wine);
+ border-radius:5px;
+ background:var(--wine);
+ color:#fff;
+ font-size:11px;
+ font-weight:600;
+ text-decoration:none;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.text-link span{color:inherit;font-size:17px}
+.text-link:hover,.text-link:focus-visible{
+ background:var(--wine-dark);
+ border-color:var(--wine-dark);
+ color:#fff;
+ transform:translateY(-2px);
+ outline:none;
+}
+
 /* PALETA VISUAL UNIFICADA — verde profundo, sálvia e marfim */
 :root{
  --cream:#F5F3EE;
@@ -147,8 +177,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #8B
  html,body{width:100%;overflow-x:hidden}
  .container{width:calc(100% - 36px);max-width:520px}
  .topline{padding:9px 16px;font-size:8px;line-height:1.5;letter-spacing:.11em}
- .nav{min-height:68px;gap:12px} .brand{min-width:0}
- .brand strong{font-size:21px;white-space:normal}
+ .nav{min-height:68px;gap:12px} .brand{min-width:0} .brand strong{font-size:21px;white-space:normal}
  .brand small{font-size:8px;letter-spacing:.12em}
  .toggle{flex:0 0 42px}
  .links{inset:68px 0 auto;max-height:calc(100svh - 68px);overflow-y:auto;box-shadow:0 14px 25px rgba(35,70,62,.12)}
@@ -297,8 +326,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .cookie-banner-copy strong{font:24px var(--serif)}
 .cookie-banner-copy p{margin:5px 0 0;color:#68746D;font-size:11px;line-height:1.65}
 .inline-legal{padding:0;color:#315B50;font-size:11px}.cookie-banner-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.cookie-banner-actions button{min-height:40px;padding:0 13px;border:1px solid #315B50;border-radius:5px;background:transparent;color:#315B50;font:600 10px var(--sans);cursor:pointer}
-.cookie-banner-actions button:hover{background:#DCE8DF}
+.cookie-banner-actions button{min-height:40px;padding:0 13px;border:1px solid #315B50;border-radius:5px;background:transparent;color:#315B50;font:600 10px var(--sans);cursor:pointer}.cookie-banner-actions button:hover{background:#DCE8DF}
 .cookie-banner-actions .cookie-accept{background:#315B50;color:#fff}
 .cookie-banner-actions .cookie-accept:hover{background:#23463E}
 @media(max-width:680px){
