@@ -267,6 +267,54 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
  .quote-content h2{font-size:clamp(36px,9.2vw,48px)}
 }
 
+
+/* POLÍTICAS E PREFERÊNCIAS DE PRIVACIDADE */
+.legal-link,.inline-legal{border:0;padding:6px 8px;background:transparent;color:inherit;font:inherit;font-size:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legal-link:hover,.inline-legal:hover{color:#DCE8DF}
+.legal-dialog{width:min(760px,calc(100% - 28px));max-height:min(82vh,850px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 24px 90px rgba(16,35,29,.28)}
+.legal-dialog::backdrop{background:rgba(15,29,25,.64);backdrop-filter:blur(3px)}
+.legal-dialog-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:rgba(255,254,250,.96);border-bottom:1px solid var(--line)}
+.dialog-close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.dialog-close:hover{background:#DCE8DF}
+.legal-dialog-body{padding:28px 34px 34px;overflow-y:auto}
+.legal-dialog-body h2{margin:0 0 5px;font:40px/1.1 var(--serif)}
+.legal-updated{margin:0 0 28px;color:var(--muted);font-size:11px}
+.legal-dialog-body h3{margin:23px 0 7px;font-size:13px}
+.legal-dialog-body p{color:var(--muted);font-size:12px;line-height:1.8}
+.legal-dialog-body strong{color:var(--ink)}
+.legal-note{margin-top:25px;padding:14px 16px;border-left:3px solid #668477;background:#E9EEE9}
+.cookie-dialog{width:min(620px,calc(100% - 28px))}
+.cookie-choice{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+.cookie-choice strong{font-size:13px}
+.cookie-choice p{margin:4px 0 0;font-size:11px}
+.required-pill{flex:0 0 auto;padding:7px 10px;border-radius:30px;background:#DCE8DF;color:#23463E;font-size:9px;font-weight:700}
+.optional-pill{background:#f0eee9;color:#68746D}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn-outline{background:transparent;color:var(--wine);border-color:var(--line)}
+.btn-outline:hover{background:#DCE8DF;color:#23463E}
+.cookie-banner{position:fixed;z-index:80;right:22px;bottom:22px;width:min(850px,calc(100% - 44px));display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px;border:1px solid rgba(220,232,223,.9);border-radius:12px;background:#FFFEFA;color:#28332F;box-shadow:0 18px 60px rgba(20,40,34,.2)}
+.cookie-banner[hidden]{display:none}
+.cookie-banner-copy{max-width:490px}
+.cookie-banner-copy strong{font:24px var(--serif)}
+.cookie-banner-copy p{margin:5px 0 0;color:#68746D;font-size:11px;line-height:1.65}
+.inline-legal{padding:0;color:#315B50;font-size:11px}
+.cookie-banner-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.cookie-banner-actions button{min-height:40px;padding:0 13px;border:1px solid #315B50;border-radius:5px;background:transparent;color:#315B50;font:600 10px var(--sans);cursor:pointer}
+.cookie-banner-actions button:hover{background:#DCE8DF}
+.cookie-banner-actions .cookie-accept{background:#315B50;color:#fff}
+.cookie-banner-actions .cookie-accept:hover{background:#23463E}
+@media(max-width:680px){
+ .footer-links{align-items:flex-start}
+ .legal-link{padding:7px 4px}
+ .legal-dialog-body{padding:22px 20px 25px}
+ .legal-dialog-body h2{font-size:34px}
+ .cookie-banner{right:10px;bottom:10px;width:calc(100% - 20px);display:block;padding:18px}
+ .cookie-banner-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+ .cookie-banner-actions button{width:100%}
+ .cookie-banner-actions .cookie-accept{grid-column:1/-1}
+ .cookie-choice{align-items:flex-start;flex-direction:column;gap:8px}
+}
+
 </style>
 </head>
 <body>
@@ -310,7 +358,56 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <a href="#" aria-disabled="true" onclick="return false" title="Localização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Como chegar</span></a>
 </div></div><div class="contact-data"><div class="detail"><small>WhatsApp</small><p>Adicionar número oficial</p></div><div class="detail"><small>Instagram</small><p>Adicionar perfil oficial</p></div><div class="detail"><small>Endereço</small><p>Adicionar endereço e cidade</p></div><div class="detail"><small>Horários</small><p>Adicionar dias e horários</p></div></div></div></div></section>
 </main>
-<footer><div class="container"><div class="footer-row"><div><strong>Nome da clínica</strong><p>Odontologia com atenção, respeito e cuidado em cada etapa.</p></div><nav class="footer-links"><a href="#clinica">A clínica</a><a href="#tratamentos">Tratamentos</a><a href="#galeria">Ambiente</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></div><div class="copyright">© <span id="year"></span> Nome da clínica · Estrutura demonstrativa sujeita à personalização com informações e imagens autorizadas.</div></div></footer>
+
+<!-- Documentos legais demonstrativos: revisar e preencher antes da publicação comercial. -->
+<dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
+ <div class="legal-dialog-head"><span class="eyebrow">Informações legais</span><button type="button" class="dialog-close" aria-label="Fechar" data-close-dialog>×</button></div>
+ <div class="legal-dialog-body">
+  <h2 id="termsTitle">Termos de Uso</h2>
+  <p class="legal-updated">Modelo demonstrativo — revisar antes da publicação.</p>
+  <h3>1. Sobre este site</h3><p>Este site tem finalidade informativa e apresenta os serviços, a equipe e os canais de atendimento de <strong>[NOME DA CLÍNICA]</strong>, inscrita sob <strong>[DADOS DA PESSOA JURÍDICA, SE APLICÁVEL]</strong>, com endereço em <strong>[ENDEREÇO COMPLETO]</strong>.</p>
+  <h3>2. Uso das informações</h3><p>O conteúdo é apresentado para facilitar o conhecimento da clínica. Informações sobre tratamentos não substituem avaliação individual, diagnóstico ou orientação de profissional habilitado. A disponibilidade de procedimentos, horários e condições deve ser confirmada diretamente com a clínica.</p>
+  <h3>3. Agendamentos e contato</h3><p>O envio de uma mensagem ou solicitação pelo site não garante agendamento. A confirmação depende do retorno da equipe e da disponibilidade da clínica. Não envie informações médicas sensíveis por canais que não tenham sido indicados oficialmente para essa finalidade.</p>
+  <h3>4. Propriedade intelectual</h3><p>Textos, marcas, fotografias e demais materiais pertencem aos respectivos titulares ou são utilizados com autorização. É proibida a reprodução não autorizada.</p>
+  <h3>5. Links externos</h3><p>O site pode direcionar para serviços de terceiros, como mapas e redes sociais. O uso desses serviços está sujeito aos termos e às políticas dos próprios fornecedores.</p>
+  <h3>6. Atualizações e contato</h3><p>Estes termos podem ser atualizados para refletir mudanças no site ou nos serviços. Em caso de dúvidas, entre em contato por <strong>[E-MAIL OFICIAL]</strong> ou pelos canais oficiais informados pela clínica.</p>
+  <p class="legal-note">Substitua todos os campos entre colchetes e confirme se estas condições correspondem ao funcionamento real da clínica.</p>
+ </div>
+</dialog>
+<dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+ <div class="legal-dialog-head"><span class="eyebrow">Proteção de dados</span><button type="button" class="dialog-close" aria-label="Fechar" data-close-dialog>×</button></div>
+ <div class="legal-dialog-body">
+  <h2 id="privacyTitle">Política de Privacidade</h2>
+  <p class="legal-updated">Modelo demonstrativo — revisar com a clínica e seu responsável jurídico/privacidade.</p>
+  <h3>1. Quem é responsável pelos dados?</h3><p>O controlador dos dados pessoais tratados por meio deste site é <strong>[RAZÃO SOCIAL / NOME DA CLÍNICA]</strong>, contato <strong>[E-MAIL DE PRIVACIDADE]</strong>, endereço <strong>[ENDEREÇO COMPLETO]</strong>. O responsável e os canais devem ser confirmados antes da publicação.</p>
+  <h3>2. Quais dados podem ser tratados?</h3><p>Dependendo dos recursos efetivamente ativados, o site poderá tratar dados fornecidos voluntariamente, como nome, telefone e conteúdo de mensagens enviadas pelos canais de contato. Dados técnicos básicos, como endereço IP, navegador e registros de acesso, também poderão ser tratados pelo serviço de hospedagem para funcionamento e segurança.</p>
+  <h3>3. Dados de saúde</h3><p>Informações sobre saúde são dados pessoais sensíveis pela LGPD. Este site demonstrativo não possui formulário clínico. A clínica deve evitar solicitar dados de saúde neste site sem definir finalidade, base legal, controles de segurança e canal apropriado.</p>
+  <h3>4. Finalidades e compartilhamento</h3><p>Quando aplicável, os dados poderão ser utilizados para responder a contatos, organizar solicitações, manter a segurança e cumprir obrigações legais. O compartilhamento deve se limitar aos fornecedores necessários à operação, como hospedagem e ferramentas de comunicação efetivamente contratadas, conforme instruções e contratos aplicáveis.</p>
+  <h3>5. Cookies e armazenamento local</h3><p>Na configuração demonstrativa atual, não foram adicionadas ferramentas de publicidade, analytics ou rastreamento. O site utiliza armazenamento local do navegador para lembrar a escolha feita no aviso de cookies. Se a clínica instalar ferramentas adicionais, esta política e o painel de consentimento deverão ser atualizados antes de ativá-las.</p>
+  <h3>6. Direitos do titular</h3><p>Nos termos da LGPD, o titular pode solicitar confirmação de tratamento, acesso, correção, informação sobre compartilhamento e, quando cabível, eliminação, anonimização ou revogação do consentimento. Solicitações podem ser encaminhadas para <strong>[E-MAIL DE PRIVACIDADE]</strong>, após confirmação do canal oficial.</p>
+  <h3>7. Segurança e retenção</h3><p>A clínica deverá adotar medidas técnicas e administrativas adequadas e definir prazos de retenção conforme as finalidades e obrigações legais. Não mantenha dados por tempo indeterminado sem justificativa.</p>
+  <h3>8. Alterações</h3><p>Esta política poderá ser atualizada quando os recursos, fornecedores ou práticas de tratamento mudarem. Informe a data da última atualização na versão publicada.</p>
+  <p class="legal-note">Este texto é uma base geral e não determina sozinho as práticas reais de tratamento. Preencha os dados do controlador, revise os fornecedores e valide o conteúdo antes de colocar o site no ar.</p>
+ </div>
+</dialog>
+<dialog class="legal-dialog cookie-dialog" id="cookieDialog" aria-labelledby="cookieTitle">
+ <div class="legal-dialog-head"><span class="eyebrow">Suas preferências</span><button type="button" class="dialog-close" aria-label="Fechar" data-close-dialog>×</button></div>
+ <div class="legal-dialog-body">
+  <h2 id="cookieTitle">Preferências de cookies</h2>
+  <p>Este modelo usa apenas o armazenamento local necessário para lembrar sua escolha neste aviso. Não há ferramentas de análise ou publicidade configuradas nesta demonstração.</p>
+  <div class="cookie-choice"><div><strong>Necessários</strong><p>Permitem lembrar sua preferência de privacidade. Não podem ser desativados neste painel.</p></div><span class="required-pill">Sempre ativos</span></div>
+  <div class="cookie-choice"><div><strong>Análise e desempenho</strong><p>Seriam usados para entender como o site é utilizado. Não estão ativados nesta demonstração.</p></div><span class="required-pill optional-pill">Desativados</span></div>
+  <div class="cookie-choice"><div><strong>Publicidade</strong><p>Seriam usados para personalizar campanhas. Não estão ativados nesta demonstração.</p></div><span class="required-pill optional-pill">Desativados</span></div>
+  <p class="legal-note">Se forem adicionadas ferramentas de terceiros, será necessário revisar este painel, informar os fornecedores e obter consentimento quando exigido.</p>
+  <div class="cookie-actions"><button type="button" class="btn" id="saveCookiePrefs">Salvar preferências</button><button type="button" class="btn btn-outline" data-close-dialog>Fechar</button></div>
+ </div>
+</dialog>
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de privacidade e cookies" hidden>
+ <div class="cookie-banner-copy"><strong>Privacidade importa.</strong><p>Usamos armazenamento local para lembrar sua escolha neste aviso. Esta demonstração não utiliza ferramentas de análise ou publicidade. <button type="button" class="inline-legal" data-open-dialog="privacyDialog">Política de Privacidade</button>.</p></div>
+ <div class="cookie-banner-actions"><button type="button" class="cookie-reject" id="rejectCookies">Recusar opcionais</button><button type="button" class="cookie-customize" data-open-dialog="cookieDialog">Personalizar</button><button type="button" class="cookie-accept" id="acceptCookies">Aceitar</button></div>
+</div>
+
+<footer><div class="container"><div class="footer-row"><div><strong>Nome da clínica</strong><p>Odontologia com atenção, respeito e cuidado em cada etapa.</p></div><nav class="footer-links"><a href="#clinica">A clínica</a><a href="#tratamentos">Tratamentos</a><a href="#galeria">Ambiente</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><button class="legal-link" type="button" data-open-dialog="termsDialog">Termos de Uso</button><button class="legal-link" type="button" data-open-dialog="privacyDialog">Privacidade</button><button class="legal-link" type="button" data-open-dialog="cookieDialog">Cookies</button></nav></div><div class="copyright">© <span id="year"></span> Nome da clínica · Estrutura demonstrativa sujeita à personalização com informações e imagens autorizadas.</div></div></footer>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 const toggle=document.querySelector(".toggle"),links=document.querySelector(".links");
@@ -324,6 +421,20 @@ if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-moti
  const revealObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -45px 0px"});
  revealItems.forEach(item=>revealObserver.observe(item));
 }else{revealItems.forEach(item=>item.classList.add("is-visible"))}
+
+
+/* Preferências do aviso: armazenamento local apenas, sem cookies de terceiros. */
+const cookieBanner=document.getElementById("cookieBanner");
+const consentKey="clinicDemoPrivacyChoice";
+function hideCookieBanner(){cookieBanner.hidden=true}
+function saveCookieChoice(choice){try{localStorage.setItem(consentKey,JSON.stringify({choice, savedAt:new Date().toISOString()}));}catch(e){}hideCookieBanner();document.querySelectorAll("[data-open-dialog='cookieDialog']").forEach(b=>b.setAttribute("aria-label","Reabrir preferências de cookies"))}
+try{if(!localStorage.getItem(consentKey))cookieBanner.hidden=false;}catch(e){cookieBanner.hidden=false}
+document.getElementById("acceptCookies").addEventListener("click",()=>saveCookieChoice("accepted"));
+document.getElementById("rejectCookies").addEventListener("click",()=>saveCookieChoice("rejected_optional"));
+document.getElementById("saveCookiePrefs").addEventListener("click",()=>saveCookieChoice("necessary_only"));
+document.querySelectorAll("[data-open-dialog]").forEach(button=>button.addEventListener("click",()=>{const dialog=document.getElementById(button.dataset.openDialog);if(dialog&&!dialog.open)dialog.showModal()}));
+document.querySelectorAll("[data-close-dialog]").forEach(button=>button.addEventListener("click",()=>button.closest("dialog").close()));
+document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()}));
 
 </script>
 </body>
