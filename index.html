@@ -538,6 +538,121 @@ h1,h2,h3,.brand strong,.service h3,.review-card p,.quote-content h2{
   .heading h2,.split-copy h2,.contact-copy h2{line-height:1.1}
 }
 
+
+
+/* REFORMULAÇÃO EDITORIAL — menos cartões, mais ritmo e espaço */
+:root{
+ --serif:"Lora",Georgia,serif;
+ --sans:"DM Sans",Arial,sans-serif;
+ --max:1240px;
+}
+body{font-family:var(--sans);letter-spacing:-.012em}
+.container{width:min(var(--max),calc(100% - 88px))}
+.section{padding:clamp(88px,10vw,138px) 0}
+.heading{max-width:790px;margin-bottom:58px}
+.heading h2,.split-copy h2,.contact-copy h2{letter-spacing:-.055em;line-height:1.02}
+.eyebrow{letter-spacing:.19em;font-size:10px}
+.scroll-cue{padding:20px 0;border-bottom:1px solid var(--line)}
+.split{grid-template-columns:1.04fr .96fr;gap:clamp(38px,7vw,100px);align-items:center;background:transparent;min-height:0}
+.split.reverse .photo-panel{order:2}
+.photo-panel{min-height:540px;border-radius:48% 48% 3px 3px;overflow:hidden}
+.split-copy{padding:48px 0;max-width:540px}
+.split-copy p{font-size:14px;line-height:2}
+.values{display:flex;gap:0;margin-top:45px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
+.value{flex:1;padding:23px 22px 23px 0;background:transparent}
+.value+.value{padding-left:22px;border-left:1px solid var(--line)}
+.value b{font-size:25px}
+.value p{font-size:12px;line-height:1.7}
+.services{padding-top:clamp(88px,10vw,130px);padding-bottom:clamp(88px,10vw,130px)}
+.services .heading{display:grid;grid-template-columns:.85fr 1fr;gap:45px;align-items:end;max-width:none}
+.services .heading h2{max-width:540px}
+.services .heading p{max-width:420px;margin:0 0 8px}
+.service-grid{display:block;border-top:1px solid rgba(255,255,255,.28)}
+.service{display:grid;grid-template-columns:70px minmax(190px,.8fr) 1.2fr;align-items:center;gap:28px;min-height:0;padding:27px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.28);border-radius:0;background:transparent}
+.service:hover{transform:none;background:rgba(255,255,255,.055);padding-left:18px}
+.service small{font-size:11px;letter-spacing:.12em}
+.service h3{margin:0;font-size:clamp(23px,2.5vw,32px)}
+.service p{max-width:500px;font-size:13px;line-height:1.8}
+.team-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 28px}
+.team-card{grid-column:span 4;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none}
+.team-photo{aspect-ratio:4/4.8;border-radius:46% 46% 3px 3px;overflow:hidden}
+.team-photo span{border:0;border-bottom:1px solid rgba(52,83,75,.5);padding:8px 0}
+.team-info{padding:20px 0 0}
+.team-info h3{font-size:29px}
+.team-info p{font-size:12px;line-height:1.8}
+.reviews-section{background:#e9eee8}
+.review-grid{grid-template-columns:1fr 1fr;gap:0 55px;border-top:1px solid #cbd6ce}
+.review-card{min-height:0;padding:35px 0 38px;background:transparent;border:0;border-bottom:1px solid #cbd6ce;border-radius:0;box-shadow:none}
+.review-mark{font-size:66px;line-height:.7}
+.review-card p{max-width:540px;font-size:clamp(22px,2.3vw,29px);line-height:1.4}
+.review-card small{font-size:11px;letter-spacing:.04em}
+.gallery{padding:clamp(85px,10vw,130px) 0}
+.gallery-grid{grid-template-columns:1.18fr .82fr;grid-template-rows:300px 220px;gap:18px}
+.gallery-item{border-radius:2px 70px 2px 2px}
+.gallery-item:nth-child(2){border-radius:70px 2px 2px 2px}
+.gallery-item:nth-child(3){border-radius:2px 2px 70px 2px}
+.gallery-item > span{bottom:22px;left:22px;transform:none;width:auto;max-width:calc(100% - 44px);padding:9px 0;border:0;border-bottom:1px solid rgba(52,83,75,.45);border-radius:0;background:transparent;text-align:left}
+.gallery-item .photo-placeholder span{border:0;border-bottom:1px solid rgba(52,83,75,.5);background:transparent}
+.quote-band{min-height:530px}
+.quote-content{max-width:760px}
+.quote-content h2{letter-spacing:-.045em}
+.faq{grid-template-columns:.9fr 1.1fr;gap:clamp(40px,8vw,120px)}
+.faq-intro h2{letter-spacing:-.045em}
+.contact{padding:0;background:var(--wine-dark)}
+.contact .container{width:100%;max-width:none}
+.contact-panel{max-width:var(--max);margin:auto;padding:clamp(65px,9vw,115px) 44px;grid-template-columns:1fr .9fr;gap:clamp(40px,8vw,110px);background:transparent}
+.contact-data{gap:28px 36px}
+.detail{padding-top:15px}
+.detail p{line-height:1.8}
+.social a{border-radius:2px 18px 2px 2px}
+.btn,.nav-cta{border-radius:2px 18px 2px 2px}
+.text-link{border-radius:2px 18px 2px 2px}
+footer{padding:42px 0}
+.brand strong,.footer-row strong{letter-spacing:-.04em}
+@media(max-width:850px){
+ .container{width:calc(100% - 48px)}
+ .split{gap:34px}
+ .photo-panel{min-height:440px}
+ .service{grid-template-columns:48px minmax(160px,.8fr) 1.2fr;gap:18px}
+ .team-grid{gap:35px 18px}
+ .contact-panel{padding-left:30px;padding-right:30px}
+}
+@media(max-width:680px){
+ .container{width:calc(100% - 36px)}
+ .section{padding:76px 0}
+ .heading{margin-bottom:34px}
+ .split{grid-template-columns:1fr;gap:8px}
+ .split.reverse .photo-panel{order:0}
+ .photo-panel{min-height:390px;border-radius:48% 48% 2px 2px}
+ .split-copy{padding:34px 2px 12px}
+ .values{display:block;margin-top:30px}
+ .value,.value+.value{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .value:last-child{border-bottom:0}
+ .services .heading{display:block}
+ .services .heading p{margin-top:20px}
+ .service{grid-template-columns:35px 1fr;gap:5px 15px;padding:22px 2px}
+ .service small{grid-row:span 2;align-self:start;padding-top:7px}
+ .service h3{font-size:26px}
+ .service p{grid-column:2;margin-top:5px}
+ .team-grid{grid-template-columns:1fr;gap:38px}
+ .team-card{grid-column:1}
+ .team-photo{aspect-ratio:16/10;border-radius:42% 42% 2px 2px}
+ .team-info{padding-top:15px}
+ .review-grid{grid-template-columns:1fr}
+ .review-card{padding:30px 0}
+ .review-card p{font-size:24px}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 170px;gap:10px}
+ .gallery-item{border-radius:2px 38px 2px 2px}
+ .gallery-item:nth-child(2){border-radius:38px 2px 2px 2px}
+ .gallery-item:nth-child(3){border-radius:2px 2px 38px 2px}
+ .contact-panel{padding:70px 22px;grid-template-columns:1fr;gap:30px}
+ .contact-data{gap:20px}
+ .faq{grid-template-columns:1fr;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .service,.gallery-item img,.links a,.text-link{transition:none}
+}
+
 </style>
 </head>
 <body>
