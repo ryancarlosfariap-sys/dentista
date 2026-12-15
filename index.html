@@ -403,6 +403,96 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .reviews-empty{max-width:680px;margin:28px auto 0;padding:34px 24px;border:1px solid var(--line);background:var(--paper);text-align:center;color:var(--muted)}
 .reviews-empty p{margin:0;font:20px/1.5 var(--serif)}
 
+
+
+/* PADRÃO ÚNICO DE AÇÕES — botões e links de ação com dimensões e interação consistentes. */
+:root{
+  --action-radius:6px;
+  --action-height:46px;
+  --action-pad:0 19px;
+  --action-font:600 11px/1 var(--sans);
+  --action-primary:#315B50;
+  --action-primary-hover:#23463E;
+  --action-secondary:#DCE8DF;
+  --action-secondary-hover:#C9DCCF;
+  --action-text:#23463E;
+}
+:where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button){
+  box-sizing:border-box;
+  min-height:var(--action-height);
+  padding:var(--action-pad);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid var(--action-primary);
+  border-radius:var(--action-radius);
+  font:var(--action-font);
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(.nav-cta,.btn,.text-link):not(.btn-light):not(.btn-outline),
+.cookie-banner-actions .cookie-accept{
+  background:var(--action-primary);
+  border-color:var(--action-primary);
+  color:#fff;
+}
+:where(.nav-cta,.btn,.text-link):not(.btn-light):not(.btn-outline):hover,
+:where(.nav-cta,.btn,.text-link):not(.btn-light):not(.btn-outline):focus-visible,
+.cookie-banner-actions .cookie-accept:hover,
+.cookie-banner-actions .cookie-accept:focus-visible{
+  background:var(--action-primary-hover);
+  border-color:var(--action-primary-hover);
+  color:#fff;
+  transform:translateY(-1px);
+}
+:where(.btn-light,.btn-outline,.social a,.cookie-banner-actions .cookie-reject,.cookie-banner-actions .cookie-customize){
+  background:transparent;
+  border-color:currentColor;
+  color:inherit;
+}
+.btn-light{color:#fff}
+.btn-outline{color:var(--action-text);border-color:#9BAFA4}
+.social a{color:#fff;border-color:rgba(255,255,255,.65);background:transparent}
+.cookie-banner-actions .cookie-reject,.cookie-banner-actions .cookie-customize{
+  color:var(--action-text);
+  border-color:#9BAFA4;
+  background:#fff;
+}
+:where(.btn-light,.btn-outline,.social a,.cookie-banner-actions .cookie-reject,.cookie-banner-actions .cookie-customize):hover,
+:where(.btn-light,.btn-outline,.social a,.cookie-banner-actions .cookie-reject,.cookie-banner-actions .cookie-customize):focus-visible{
+  background:var(--action-secondary);
+  border-color:var(--action-secondary-hover);
+  color:var(--action-text);
+  transform:translateY(-1px);
+}
+.btn-light:hover,.btn-light:focus-visible{background:#fff;border-color:#fff;color:var(--action-primary-hover)}
+.social a:hover,.social a:focus-visible{background:#fff;border-color:#fff;color:var(--action-primary-hover)}
+:where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button):focus-visible{
+  outline:3px solid rgba(102,132,119,.35);
+  outline-offset:3px;
+}
+:where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button):disabled,
+:where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button)[aria-disabled="true"]{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+.text-link{width:max-content;max-width:100%;margin-top:16px}
+.text-link span{color:inherit}
+.cookie-banner-actions{gap:8px}
+.cookie-banner-actions button{font-family:var(--sans);font-size:10px}
+@media(max-width:680px){
+  :where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button){min-height:46px;padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button){transition:none}
+}
+
 </style>
 </head>
 <body>
