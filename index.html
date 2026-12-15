@@ -8,7 +8,7 @@
 <title>Odontologia — uma proposta de presença digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f4f1eb;--paper:#fffefa;--ink:#282522;--muted:#716c67;--line:#e7e1d9;--wine:#542b35;--wine-dark:#3d2028;--violet:#7557a6;--lilac:#ded3f1;--green:#174b48;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",Arial,sans-serif;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.7 var(--sans)}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}.container{width:min(var(--max),calc(100% - 64px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--violet);font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:1px;background:currentColor}
@@ -491,6 +491,51 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 }
 @media(prefers-reduced-motion:reduce){
   :where(.nav-cta,.btn,.text-link,.social a,.cookie-banner-actions button){transition:none}
+}
+
+
+
+/* REFINAMENTO TIPOGRÁFICO — aparência mais suave, acolhedora e menos geométrica. */
+:root{
+  --sans:"DM Sans","Inter",Arial,sans-serif;
+  --serif:"Lora",Georgia,serif;
+}
+body{
+  font-family:var(--sans);
+  font-weight:400;
+  letter-spacing:0;
+  line-height:1.75;
+}
+h1,h2,h3,.brand strong,.service h3,.review-card p,.quote-content h2{
+  font-family:var(--serif);
+  font-weight:400;
+  letter-spacing:-.018em;
+}
+.hero h1,.heading h2,.split-copy h2,.contact-copy h2{
+  letter-spacing:-.022em;
+  line-height:1.08;
+}
+.hero p,.heading p,.split-copy p,.contact-copy p,.service p,.detail p{
+  letter-spacing:0;
+  line-height:1.85;
+}
+.eyebrow,.brand small,.topline,.hero-caption,.scroll-cue,.photo-tag,
+.photo-placeholder span,.team-photo span,.team-role,.gallery-item>span,
+.profile-specialty,.profile-fact small,.review-stars,.reviews-preview-note{
+  letter-spacing:.07em;
+}
+.links{font-size:12px;letter-spacing:0}
+.btn,.nav-cta,.text-link,.social a,.cookie-banner-actions button{
+  font-family:var(--sans);
+  letter-spacing:0;
+  font-weight:600;
+}
+.service h3{line-height:1.2}
+.review-card p{line-height:1.55}
+@media(max-width:680px){
+  body{line-height:1.7}
+  .hero h1{line-height:1.08;letter-spacing:-.018em}
+  .heading h2,.split-copy h2,.contact-copy h2{line-height:1.1}
 }
 
 </style>
