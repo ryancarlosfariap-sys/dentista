@@ -358,6 +358,35 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .photo-panel .reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:680px){.gallery-item{min-height:0;aspect-ratio:16/10}.gallery-item>span{left:10px;right:10px;bottom:10px}.hero-visual img{object-position:58% center}}
 
+
+/* Perfil ampliado dos profissionais */
+.team-card{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.team-card:hover,.team-card:focus-visible{transform:translateY(-5px);box-shadow:0 18px 42px rgba(35,70,62,.14);outline:2px solid var(--violet);outline-offset:3px}
+.team-card:focus-visible{outline-offset:4px}
+.team-card .team-photo{position:relative}
+.team-card .team-photo:after{content:"Ver perfil completo";position:absolute;left:12px;right:12px;bottom:12px;padding:9px 12px;background:rgba(35,70,62,.88);color:#fff;text-align:center;font-size:10px;letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:.2s}
+.team-card:hover .team-photo:after,.team-card:focus-visible .team-photo:after{opacity:1;transform:translateY(0)}
+.profile-dialog{width:min(900px,calc(100% - 30px));max-width:900px;max-height:min(88vh,850px);padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 25px 90px rgba(0,0,0,.3);overflow:auto}
+.profile-dialog::backdrop{background:rgba(20,35,31,.72);backdrop-filter:blur(5px)}
+.profile-layout{display:grid;grid-template-columns:minmax(230px,.8fr) 1.2fr;min-height:510px}
+.profile-portrait{position:relative;min-height:100%;background:#dce8df}
+.profile-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.profile-portrait span{position:absolute;left:14px;bottom:14px;padding:7px 10px;background:rgba(35,70,62,.88);color:#fff;font-size:9px;letter-spacing:.08em}
+.profile-content{padding:36px 38px}
+.profile-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.profile-top .eyebrow{margin:0}
+.profile-close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.profile-content h2{margin:18px 0 4px;font:400 clamp(34px,5vw,48px)/1.05 var(--serif)}
+.profile-specialty{margin:0 0 22px;color:var(--violet);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.profile-description{color:var(--muted);font-size:12px;line-height:1.8}
+.profile-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.profile-fact{padding:14px;border-top:1px solid var(--line);background:#f5f7f3}
+.profile-fact small{display:block;margin-bottom:5px;color:var(--violet);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.profile-fact strong{font-size:12px;font-weight:600;line-height:1.5}
+.profile-footnote{margin:22px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:620px){.profile-layout{grid-template-columns:1fr}.profile-portrait{min-height:260px;height:260px}.profile-content{padding:24px 20px}.profile-facts{grid-template-columns:1fr 1fr}.profile-dialog{max-height:90vh}}
+@media(max-width:390px){.profile-facts{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -402,6 +431,28 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <a href="#" aria-disabled="true" onclick="return false" title="Localização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Como chegar</span></a>
 </div></div><div class="contact-data"><div class="detail"><small>WhatsApp</small><p>Adicionar número oficial</p></div><div class="detail"><small>Instagram</small><p>Adicionar perfil oficial</p></div><div class="detail"><small>Endereço</small><p>Adicionar endereço e cidade</p></div><div class="detail"><small>Horários</small><p>Adicionar dias e horários</p></div></div></div></div></section>
 </main>
+
+
+<dialog class="profile-dialog" id="profileDialog" aria-labelledby="profileName">
+ <div class="profile-layout">
+  <div class="profile-portrait"><img id="profileImage" src="" alt=""><span>Foto ilustrativa</span></div>
+  <div class="profile-content">
+   <div class="profile-top"><span class="eyebrow">Conheça o profissional</span><button class="profile-close" type="button" aria-label="Fechar perfil" id="closeProfile">×</button></div>
+   <h2 id="profileName">Nome do profissional</h2>
+   <p class="profile-specialty" id="profileSpecialty">Especialidade</p>
+   <p class="profile-description" id="profileDescription">Apresentação profissional a ser preenchida com informações confirmadas pela clínica.</p>
+   <div class="profile-facts">
+    <div class="profile-fact"><small>Formação</small><strong>Inserir curso e instituição</strong></div>
+    <div class="profile-fact"><small>Faculdade</small><strong>Inserir nome da faculdade</strong></div>
+    <div class="profile-fact"><small>Especializações</small><strong>Inserir pós-graduação e cursos</strong></div>
+    <div class="profile-fact"><small>Tempo de atuação</small><strong>Inserir anos de experiência</strong></div>
+    <div class="profile-fact"><small>Registro profissional</small><strong>Inserir CRO e UF</strong></div>
+    <div class="profile-fact"><small>Áreas de atendimento</small><strong>Inserir áreas de atuação</strong></div>
+   </div>
+   <p class="profile-footnote">Perfil demonstrativo. Formação, instituições, experiência, especializações e registro devem ser substituídos por dados reais e conferidos com o profissional antes da publicação.</p>
+  </div>
+ </div>
+</dialog>
 
 <!-- Documentos legais demonstrativos: revisar e preencher antes da publicação comercial. -->
 <dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
@@ -479,6 +530,35 @@ document.getElementById("saveCookiePrefs").addEventListener("click",()=>saveCook
 document.querySelectorAll("[data-open-dialog]").forEach(button=>button.addEventListener("click",()=>{const dialog=document.getElementById(button.dataset.openDialog);if(dialog&&!dialog.open)dialog.showModal()}));
 document.querySelectorAll("[data-close-dialog]").forEach(button=>button.addEventListener("click",()=>button.closest("dialog").close()));
 document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()}));
+
+
+/* Abre o perfil ampliado ao selecionar um profissional. */
+const profileDialog=document.getElementById("profileDialog");
+const profileImage=document.getElementById("profileImage");
+const profileName=document.getElementById("profileName");
+const profileSpecialty=document.getElementById("profileSpecialty");
+const profileDescription=document.getElementById("profileDescription");
+function openProfessionalProfile(card){
+ const image=card.querySelector(".team-photo img");
+ const name=card.querySelector(".team-info h3");
+ const specialty=card.querySelector(".team-role");
+ const description=card.querySelector(".team-info p");
+ profileImage.src=image?image.src:"";
+ profileImage.alt=image?image.alt:"Foto ilustrativa do profissional";
+ profileName.textContent=name?name.textContent:"Nome do profissional";
+ profileSpecialty.textContent=specialty?specialty.textContent:"Especialidade a definir";
+ profileDescription.textContent=description?description.textContent:"Apresentação profissional a ser preenchida.";
+ if(!profileDialog.open)profileDialog.showModal();
+}
+document.querySelectorAll(".team-card").forEach(card=>{
+ card.setAttribute("tabindex","0");
+ card.setAttribute("role","button");
+ card.setAttribute("aria-label","Abrir perfil demonstrativo de "+(card.querySelector(".team-info h3")?.textContent||"profissional"));
+ card.addEventListener("click",()=>openProfessionalProfile(card));
+ card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openProfessionalProfile(card)}});
+});
+document.getElementById("closeProfile").addEventListener("click",()=>profileDialog.close());
+profileDialog.addEventListener("click",event=>{if(event.target===profileDialog)profileDialog.close()});
 
 </script>
 </body>
